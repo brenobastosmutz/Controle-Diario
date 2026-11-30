@@ -34,6 +34,20 @@
   }
 
   function merge(item, remote, local) {
+    if (item.namespace === "loans") {
+      const normalize = value => Array.isArray(value) ? { Breno: value, Roberto: [] } :
+        (value && typeof value === "object" ? value : { Breno: [], Roberto: [] });
+      const r = normalize(remote), l = normalize(local), result = {};
+      for (const profile of new Set([...Object.keys(r), ...Object.keys(l), "Breno", "Roberto"])) {
+        const map = new Map();
+        for (const row of [...(Array.isArray(r[profile]) ? r[profile] : []), ...(Array.isArray(l[profile]) ? l[profile] : [])]) {
+          const id = row && row.id != null ? String(row.id) : JSON.stringify(row);
+          map.set(id, row);
+        }
+        result[profile] = [...map.values()];
+      }
+      return result;
+    }
     if (item.kind === "object") return { ...(remote || {}), ...(local || {}) };
     const map = new Map();
     for (const row of [...(Array.isArray(remote) ? remote : []), ...(Array.isArray(local) ? local : [])]) {

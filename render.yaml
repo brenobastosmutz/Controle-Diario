@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: controle-diario-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: controle-diario-db
+          property: connectionString
+      - key: SYNC_API_KEY
+        sync: false
+
+databases:
+  - name: controle-diario-db
+    databaseName: controle_diario_db
+    user: controle_diario_db_user
+    plan: basic-256mb
+    region: oregon

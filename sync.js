@@ -80,12 +80,13 @@
   }
 
   async function start() {
-    const key = sessionStorage.getItem(KEY_SLOT) || window.prompt("Digite sua chave privada para sincronizar o histórico com o Render:");
+    const savedKey = localStorage.getItem(KEY_SLOT) || sessionStorage.getItem(KEY_SLOT);
+    const key = savedKey || window.prompt("Digite sua chave privada para sincronizar o histórico com o Render:");
     if (!key) {
       status("Sincronização não ativada — dados continuam neste aparelho", true);
       return;
     }
-    sessionStorage.setItem(KEY_SLOT, key.trim());
+    localStorage.setItem(KEY_SLOT, key.trim());\n    sessionStorage.removeItem(KEY_SLOT);
     status("Conectando e conferindo seu histórico...");
     try {
       let changed = false;
@@ -121,7 +122,7 @@
     originalSet.call(this, key, value);
     if (this === localStorage && ready) {
       const item = stores.find(entry => entry.key === key);
-      if (item) scheduleUpload(item, sessionStorage.getItem(KEY_SLOT));
+      if (item) scheduleUpload(item, localStorage.getItem(KEY_SLOT));
     }
   };
 

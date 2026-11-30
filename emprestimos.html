@@ -52,4 +52,4 @@ $("debtForm").onsubmit=e=>{e.preventDefault();const person=$("creditorName").val
 $("creditorList").onclick=e=>{const b=e.target.closest("button[data-debt-act]");if(!b)return;const d=debts.find(x=>x.id===b.dataset.debtId);if(!d)return;switch(b.dataset.debtAct){case"paid":if(confirm("Confirmar que você devolveu "+money(d.returnAmount)+" para "+d.person+"?"))d.paid=true;break;case"date":{const v=prompt("Nova data de vencimento (AAAA-MM-DD):",d.dueDate);if(v&&/^\d{4}-\d{2}-\d{2}$/.test(v))d.dueDate=v;else if(v)alert("Data inválida.");break}case"delete":if(confirm("Excluir este registro de dívida?"))debts=debts.filter(x=>x.id!==d.id);break}saveDebts()};
 $("debtDue").value=addMonth(today());renderDebts();
 \nreset();render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+</script><script src="./sync.js"></script></body></html>

@@ -1,5 +1,5 @@
-const CACHE='controle-diario-v12';
-const ASSETS=['./','./index.html','./emprestimos.html','./manifest.json','./sync.js'];
+const CACHE='controle-diario-v13';
+const ASSETS=['./','./index.html','./fiorino.html','./emprestimos.html','./manifest.json','./sync.js'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(ASSETS);await self.skipWaiting()})());
 });

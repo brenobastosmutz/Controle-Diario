@@ -86,7 +86,8 @@
       status("Sincronização não ativada — dados continuam neste aparelho", true);
       return;
     }
-    localStorage.setItem(KEY_SLOT, key.trim());\n    sessionStorage.removeItem(KEY_SLOT);
+    localStorage.setItem(KEY_SLOT, key.trim());
+    sessionStorage.removeItem(KEY_SLOT);
     status("Conectando e conferindo seu histórico...");
     try {
       let changed = false;
